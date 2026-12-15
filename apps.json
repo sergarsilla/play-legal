@@ -86,6 +86,36 @@
       "sharing": false,
       "subscriptions": false,
       "ads": false
+    },
+    {
+      "slug": "finiquito",
+      "name": "Calculadora de Finiquito",
+      "package": "com.sergar.finiquito",
+      "summary": "una calculadora orientativa del finiquito y la indemnización por fin de contrato o despido según el Estatuto de los Trabajadores",
+      "privacy_url": "https://sergarsilla.github.io/play-legal/privacy/finiquito/",
+      "extra": "Los importes son estimaciones brutas y orientativas basadas en los datos que introduces y en reglas generales del Estatuto de los Trabajadores. Tu convenio colectivo o tu contrato pueden establecer condiciones distintas. No sustituyen el asesoramiento de un abogado, graduado social o sindicato.",
+      "account": false,
+      "ai": false,
+      "user_content": false,
+      "sharing": false,
+      "subscriptions": false,
+      "ads": false,
+      "privacy_page": true
+    },
+    {
+      "slug": "calendario-laboral",
+      "name": "Calendario Laboral 2027",
+      "package": "com.sergar.calendario",
+      "summary": "un calendario de los días festivos de 2027 en España por comunidad autónoma",
+      "privacy_url": "https://sergarsilla.github.io/play-legal/privacy/calendario-laboral/",
+      "extra": "Los festivos proceden de las publicaciones oficiales (BOE y boletines autonómicos). Pueden cambiar si las administraciones los modifican, y los festivos locales dependen de cada ayuntamiento. Consulta la fuente oficial ante cualquier duda.",
+      "account": false,
+      "ai": false,
+      "user_content": false,
+      "sharing": false,
+      "subscriptions": false,
+      "ads": false,
+      "privacy_page": true
     }
   ]
 }
