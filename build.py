@@ -167,6 +167,39 @@ def terms_body(app: dict, pub: dict, date: str) -> str:
     return "\n".join(parts)
 
 
+def privacy_body(app: dict, pub: dict, date: str) -> str:
+    """Policy for apps that collect nothing: no account, no network, no permissions."""
+    name = esc(app["name"])
+    email = esc(pub["email"])
+    return "\n".join([
+        f"<h1>Política de privacidad de {name}</h1>",
+        f'<p class="meta">Última actualización: {esc(date)}</p>',
+        section(
+            "Responsable",
+            f"{esc(pub['legal_name'])} ({esc(pub['developer_name'])}), {esc(pub['location'])}. "
+            f'Contacto: <a href="mailto:{email}">{email}</a>.',
+        ),
+        section(
+            "Qué datos tratamos",
+            f"{name} no recopila, almacena en servidores ni comparte datos personales. No pide "
+            "cuenta, no usa permisos del dispositivo, no se conecta a internet y no incluye "
+            "publicidad ni herramientas de analítica.",
+            "Los datos que introduces se procesan solo en tu dispositivo para mostrarte el "
+            "resultado, y se borran al desinstalar la aplicación.",
+        ),
+        section(
+            "Tus derechos",
+            "Como no tratamos datos personales, no hay datos que consultar, rectificar o suprimir. "
+            f"Si tienes cualquier duda puedes escribir a {email}.",
+        ),
+        section(
+            "Cambios",
+            "Si la aplicación empieza a tratar datos, actualizaremos esta política antes de "
+            "hacerlo y lo indicaremos en la ficha de Google Play.",
+        ),
+    ])
+
+
 def index_body(apps: list, pub: dict) -> str:
     items = "\n".join(
         f'<li><a href="terms/{esc(a["slug"])}/">{esc(a["name"])}</a></li>' for a in apps
@@ -196,6 +229,14 @@ def main() -> None:
                         body=terms_body(app, pub, date)),
             encoding="utf-8",
         )
+        if app.get("privacy_page"):
+            target = OUT / "privacy" / app["slug"]
+            target.mkdir(parents=True, exist_ok=True)
+            (target / "index.html").write_text(
+                PAGE.format(title=f"Política de privacidad de {app['name']}", css="../../style.css",
+                            body=privacy_body(app, pub, date)),
+                encoding="utf-8",
+            )
 
 
 if __name__ == "__main__":
