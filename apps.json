@@ -1,0 +1,91 @@
+{
+  "publisher": {
+    "developer_name": "Sergar DevWorks",
+    "legal_name": "Sergio García Mansilla",
+    "location": "Yuncos (Toledo), España",
+    "email": "sergarsilla@gmail.com",
+    "governing_law": "España"
+  },
+  "effective_date": "15 de diciembre de 2026",
+  "apps": [
+    {
+      "slug": "intellicart",
+      "name": "IntelliCart",
+      "package": "com.sergarsilla.intellicart",
+      "summary": "una aplicación para crear y gestionar listas de la compra, con un asistente de inteligencia artificial que sugiere y organiza productos",
+      "privacy_url": "https://www.privacypolicies.com/live/a934b762-2c53-4175-a2a5-f0be5af742ca",
+      "account": true,
+      "ai": true,
+      "user_content": false,
+      "sharing": true,
+      "subscriptions": true,
+      "ads": false
+    },
+    {
+      "slug": "trudetail",
+      "name": "TruDetail",
+      "package": "com.sergarsilla.trudetail",
+      "summary": "una aplicación para guardar ideas de regalos y detalles sobre las personas que te importan, con recordatorios de cumpleaños y sugerencias de regalos generadas con inteligencia artificial",
+      "privacy_url": "https://www.privacypolicies.com/live/7542eb82-ac65-471b-b438-854e9b129e90",
+      "account": true,
+      "ai": true,
+      "user_content": false,
+      "sharing": false,
+      "subscriptions": true,
+      "ads": false
+    },
+    {
+      "slug": "scanstyle",
+      "name": "ScanStyle",
+      "package": "com.sergarsilla.scanstyle",
+      "summary": "una aplicación que analiza fotos de prendas de ropa y muestra artículos parecidos",
+      "privacy_url": "https://www.privacypolicies.com/live/83e444d9-aece-44b9-a313-cd78a00bae07",
+      "account": true,
+      "ai": true,
+      "user_content": false,
+      "sharing": false,
+      "subscriptions": true,
+      "ads": false,
+      "extra": "Los artículos que muestra la aplicación son orientativos. Algunos resultados proceden de un catálogo de ejemplo y se identifican como tales; no garantizamos su disponibilidad, precio ni que se puedan comprar en una tienda concreta."
+    },
+    {
+      "slug": "lexigames",
+      "name": "Lexigames",
+      "package": "com.sergarsilla.wordgame",
+      "summary": "una colección de juegos de palabras y de lógica",
+      "privacy_url": null,
+      "account": false,
+      "ai": false,
+      "user_content": false,
+      "sharing": false,
+      "subscriptions": false,
+      "ads": true
+    },
+    {
+      "slug": "iagram",
+      "name": "IAgram",
+      "package": "com.sergarsilla.aiimagegenerator",
+      "summary": "una aplicación para crear imágenes a partir de texto con inteligencia artificial y compartirlas con otros usuarios",
+      "privacy_url": null,
+      "account": true,
+      "ai": true,
+      "user_content": true,
+      "sharing": false,
+      "subscriptions": false,
+      "ads": true
+    },
+    {
+      "slug": "taskmaster",
+      "name": "Task Master",
+      "package": "com.sergarsilla.taskmaster",
+      "summary": "una aplicación para organizar tareas personales",
+      "privacy_url": "https://www.privacypolicies.com/live/43653174-ffaa-4bb9-9b2a-4be6d4365285",
+      "account": true,
+      "ai": false,
+      "user_content": false,
+      "sharing": false,
+      "subscriptions": false,
+      "ads": false
+    }
+  ]
+}
