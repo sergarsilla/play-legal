@@ -99,8 +99,9 @@
       "user_content": false,
       "sharing": false,
       "subscriptions": false,
-      "ads": false,
-      "privacy_page": true
+      "ads": true,
+      "privacy_page": true,
+      "updated": "17 de diciembre de 2026"
     },
     {
       "slug": "calendario-laboral",
@@ -114,8 +115,9 @@
       "user_content": false,
       "sharing": false,
       "subscriptions": false,
-      "ads": false,
-      "privacy_page": true
+      "ads": true,
+      "privacy_page": true,
+      "updated": "17 de diciembre de 2026"
     }
   ]
 }
