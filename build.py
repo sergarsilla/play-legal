@@ -168,9 +168,42 @@ def terms_body(app: dict, pub: dict, date: str) -> str:
 
 
 def privacy_body(app: dict, pub: dict, date: str) -> str:
-    """Policy for apps that collect nothing: no account, no network, no permissions."""
+    """Policy for apps with no account or backend; the only third party is AdMob when ads are on."""
     name = esc(app["name"])
     email = esc(pub["email"])
+    google = '<a href="https://policies.google.com/privacy">política de privacidad de Google</a>'
+    if app["ads"]:
+        data = section(
+            "Qué datos tratamos",
+            f"{name} no pide cuenta y los datos que introduces se procesan solo en tu dispositivo: "
+            "no se envían a nuestros servidores y se borran al desinstalar la aplicación.",
+            "La aplicación muestra anuncios de Google AdMob y solo usa internet para ellos. AdMob "
+            "puede recoger el identificador de publicidad del dispositivo, la dirección IP "
+            "aproximada, información del dispositivo y datos de uso para mostrar y medir anuncios, "
+            f"según la {google}.",
+            "Al abrir la aplicación por primera vez te pedimos tu consentimiento para los anuncios "
+            "personalizados. Puedes cambiar esa elección desde los ajustes de la aplicación, y "
+            "restablecer o desactivar el identificador de publicidad en los ajustes de Android.",
+        )
+        rights = section(
+            "Tus derechos",
+            "Nosotros no guardamos datos personales tuyos. Para los datos que trata Google con fines "
+            f"publicitarios, consulta la {google}. Si tienes cualquier duda puedes escribir a {email}.",
+        )
+    else:
+        data = section(
+            "Qué datos tratamos",
+            f"{name} no recopila, almacena en servidores ni comparte datos personales. No pide "
+            "cuenta, no usa permisos del dispositivo, no se conecta a internet y no incluye "
+            "publicidad ni herramientas de analítica.",
+            "Los datos que introduces se procesan solo en tu dispositivo para mostrarte el "
+            "resultado, y se borran al desinstalar la aplicación.",
+        )
+        rights = section(
+            "Tus derechos",
+            "Como no tratamos datos personales, no hay datos que consultar, rectificar o suprimir. "
+            f"Si tienes cualquier duda puedes escribir a {email}.",
+        )
     return "\n".join([
         f"<h1>Política de privacidad de {name}</h1>",
         f'<p class="meta">Última actualización: {esc(date)}</p>',
@@ -179,23 +212,12 @@ def privacy_body(app: dict, pub: dict, date: str) -> str:
             f"{esc(pub['legal_name'])} ({esc(pub['developer_name'])}), {esc(pub['location'])}. "
             f'Contacto: <a href="mailto:{email}">{email}</a>.',
         ),
-        section(
-            "Qué datos tratamos",
-            f"{name} no recopila, almacena en servidores ni comparte datos personales. No pide "
-            "cuenta, no usa permisos del dispositivo, no se conecta a internet y no incluye "
-            "publicidad ni herramientas de analítica.",
-            "Los datos que introduces se procesan solo en tu dispositivo para mostrarte el "
-            "resultado, y se borran al desinstalar la aplicación.",
-        ),
-        section(
-            "Tus derechos",
-            "Como no tratamos datos personales, no hay datos que consultar, rectificar o suprimir. "
-            f"Si tienes cualquier duda puedes escribir a {email}.",
-        ),
+        data,
+        rights,
         section(
             "Cambios",
-            "Si la aplicación empieza a tratar datos, actualizaremos esta política antes de "
-            "hacerlo y lo indicaremos en la ficha de Google Play.",
+            "Si cambia lo que trata la aplicación, actualizaremos esta política antes de hacerlo "
+            "y lo indicaremos en la ficha de Google Play.",
         ),
     ])
 
@@ -226,7 +248,7 @@ def main() -> None:
         target.mkdir(parents=True, exist_ok=True)
         (target / "index.html").write_text(
             PAGE.format(title=f"Términos del servicio de {app['name']}", css="../../style.css",
-                        body=terms_body(app, pub, date)),
+                        body=terms_body(app, pub, app.get("updated", date))),
             encoding="utf-8",
         )
         if app.get("privacy_page"):
@@ -234,7 +256,7 @@ def main() -> None:
             target.mkdir(parents=True, exist_ok=True)
             (target / "index.html").write_text(
                 PAGE.format(title=f"Política de privacidad de {app['name']}", css="../../style.css",
-                            body=privacy_body(app, pub, date)),
+                            body=privacy_body(app, pub, app.get("updated", date))),
                 encoding="utf-8",
             )
 
